@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香軒的手機小工具 App</title>
+<meta name="description" content="螢幕大聲公、Live Bilingo、口袋工程師：三個 Android App，都在 Google Play 下載。">
+<meta property="og:title" content="香軒的手機小工具 App">
+<meta property="og:description" content="LED 跑馬燈、雙語字幕學英文、口袋裡的尺與水平儀。">
+<meta property="og:image" content="https://yangeden01.github.io/apps/logo.png">
+<meta property="og:url" content="https://yangeden01.github.io/apps/">
+<link rel="icon" href="logo.png">
+<style>
+  :root { --navy: #14274a; --orange: #f2a03d; --muted: #56627a; --line: #dfe4ec; --panel: #10151f; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #fff; color: var(--navy);
+    font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.6; -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+  header { display: flex; align-items: center; gap: .875rem; margin-bottom: 1.75rem; }
+  header img { width: 60px; height: 60px; }
+  h1 { font-size: 1.5rem; line-height: 1.3; margin: 0; }
+  header p { margin: .125rem 0 0; color: var(--muted); font-size: .9375rem; }
+
+  .app { padding-bottom: 1.75rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
+  .app:last-of-type { border-bottom: 0; margin-bottom: 0; }
+
+  .demo { height: 84px; border-radius: 12px; background: var(--panel); overflow: hidden; position: relative; }
+  .info { display: flex; gap: .875rem; margin: 1rem 0; }
+  .info img { width: 60px; height: 60px; border-radius: 13px; flex: none; }
+  h2 { font-size: 1.1875rem; line-height: 1.35; margin: 0 0 .125rem; }
+  .info p { margin: 0; color: var(--muted); }
+
+  .get {
+    display: block; text-align: center; padding: .8125rem 1rem; border-radius: 12px;
+    background: var(--navy); color: #fff; font-weight: 700; text-decoration: none;
+  }
+  .get:hover { background: #20396a; }
+  .get:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  /* LED sign: text runs under a dot mask */
+  .led span {
+    position: absolute; left: 0; top: 0; line-height: 84px; white-space: nowrap;
+    font-size: 50px; font-weight: 900; color: #ff4fae; animation: run 11s linear infinite;
+  }
+  .led::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle, transparent 1.5px, var(--panel) 2.1px) 0 0 / 4px 4px;
+  }
+  @keyframes run { to { transform: translateX(-50%); } }
+
+  /* Bilingual subtitles */
+  .subs { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; line-height: 1.45; }
+  .subs b { color: #fff; font-size: 1.0625rem; font-weight: 600; }
+  .subs b i { font-style: normal; border-bottom: 2px solid var(--orange); }
+  .subs span { color: #7fd0ff; font-size: .9375rem; }
+
+  /* Ruler: 1 step = 8px, labels every 10 steps */
+  .ruler { background: #f6c453; color: #2a2110; }
+  .ruler svg { display: block; width: 640px; height: 84px; }
+
+  footer { color: var(--muted); font-size: .875rem; }
+  footer p { margin: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .led span { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.png" alt="" width="60" height="60">
+    <div>
+      <h1>香軒的手機小工具</h1>
+      <p>三個 App，都在 Google Play</p>
+    </div>
+  </header>
+
+  <section class="app">
+    <div class="demo led" aria-hidden="true"><span>安可！安可！ENCORE！安可！安可！ENCORE！</span></div>
+    <div class="info">
+      <img src="led.jpg" alt="" width="60" height="60">
+      <div><h2>螢幕大聲公</h2><p>手機秒變 LED 跑馬燈，演唱會應援、機場接機都好用。</p></div>
+    </div>
+    <a class="get" data-c="tw28-led-bio" aria-label="到 Google Play 下載螢幕大聲公"
+       href="https://play.google.com/store/apps/details?id=com.screenmegaphone.ledbanner&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic_social%26utm_campaign%3Dtw28-led-bio">到 Google Play 下載</a>
+  </section>
+
+  <section class="app">
+    <div class="demo subs" aria-hidden="true"><b>Practice makes <i>perfect</i>.</b><span>熟能生巧。</span></div>
+    <div class="info">
+      <img src="bilingo.png" alt="" width="60" height="60">
+      <div><h2>Live Bilingo</h2><p>看 YouTube 學英文，中英同步字幕，不懂的字點一下就查。</p></div>
+    </div>
+    <a class="get" data-c="tw28-lb-bio" aria-label="到 Google Play 下載 Live Bilingo"
+       href="https://play.google.com/store/apps/details?id=com.bilingo.radio&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic_social%26utm_campaign%3Dtw28-lb-bio">到 Google Play 下載</a>
+  </section>
+
+  <section class="app">
+    <div class="demo ruler" aria-hidden="true">
+      <svg viewBox="0 0 640 84" fill="none" stroke="currentColor">
+        <defs>
+          <pattern id="mm" width="80" height="84" patternUnits="userSpaceOnUse" x="16">
+            <path stroke-width="1.5" d="M8 0v16M16 0v16M24 0v16M32 0v16M48 0v16M56 0v16M64 0v16M72 0v16"/>
+            <path stroke-width="1.5" d="M40 0v25"/><path stroke-width="4" d="M0 0v36"/><path stroke-width="4" d="M80 0v36"/>
+          </pattern>
+        </defs>
+        <rect x="16" width="624" height="84" fill="url(#mm)" stroke="none"/>
+        <g fill="currentColor" stroke="none" font-size="20" font-weight="700" text-anchor="middle">
+          <text x="17" y="62">0</text><text x="96" y="62">1</text><text x="176" y="62">2</text><text x="256" y="62">3</text>
+          <text x="336" y="62">4</text><text x="416" y="62">5</text><text x="496" y="62">6</text><text x="576" y="62">7</text>
+        </g>
+      </svg>
+    </div>
+    <div class="info">
+      <img src="engineer.png" alt="" width="60" height="60">
+      <div><h2>口袋工程師</h2><p>手機變直尺、量角器、水平儀，還能換算單位、記錄量測。</p></div>
+    </div>
+    <a class="get" data-c="tw28-pe-bio" aria-label="到 Google Play 下載口袋工程師"
+       href="https://play.google.com/store/apps/details?id=com.edenyang.engtools&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic_social%26utm_campaign%3Dtw28-pe-bio">到 Google Play 下載</a>
+  </section>
+
+  <footer><p>目前只有 Android 版。</p></footer>
+</main>
+<script>
+  // ?from=x or ?from=tiktok sets the install source shown in Play Console.
+  (function () {
+    var from = new URLSearchParams(location.search).get('from');
+    if (['x', 'tiktok', 'instagram', 'youtube', 'threads', 'facebook'].indexOf(from) < 0) return;
+    document.querySelectorAll('a.get').forEach(function (a) {
+      a.href = a.href.replace('utm_source%3Dwebsite', 'utm_source%3D' + from);
+    });
+  })();
+</script>
+</body>
+</html>
