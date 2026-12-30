@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>香軒的手機小工具 App</title>
-<meta name="description" content="螢幕大聲公、Live Bilingo、口袋工程師：三個 Android App，都在 Google Play 下載。">
+<meta name="description" content="影片隨手記、螢幕大聲公、Bilingo Video、口袋工程師：四個 Android App，都在 Google Play 下載。">
 <meta property="og:title" content="香軒的手機小工具 App">
-<meta property="og:description" content="LED 跑馬燈、雙語字幕學英文、口袋裡的尺與水平儀。">
+<meta property="og:description" content="看影片做筆記、LED 跑馬燈、雙語字幕學英文、口袋裡的尺與水平儀。">
 <meta property="og:image" content="https://yangeden01.github.io/apps/logo.png">
 <meta property="og:url" content="https://yangeden01.github.io/apps/">
 <link rel="icon" href="logo.png">
@@ -61,6 +61,15 @@
   .ruler { background: #f6c453; color: #2a2110; }
   .ruler svg { display: block; width: 640px; height: 84px; }
 
+  /* Notebook page with a time tag */
+  .note {
+    padding: 0 1rem; color: #4a3b2a; font-size: 1rem; line-height: 28px;
+    background: linear-gradient(90deg, transparent 0 2.25rem, #e9a3a3 2.25rem calc(2.25rem + 1px), transparent 0),
+      repeating-linear-gradient(#fffdf5 0 27px, #cfdcea 27px 28px);
+  }
+  .note span { display: block; padding-left: 2rem; white-space: nowrap; }
+  .note b { color: #1b5fae; background: #e3eefb; border-radius: 4px; padding: 0 .375rem; margin-right: .375rem; }
+
   footer { color: var(--muted); font-size: .875rem; }
   footer p { margin: 0; }
   @media (prefers-reduced-motion: reduce) {
@@ -74,9 +83,19 @@
     <img src="logo.png" alt="" width="60" height="60">
     <div>
       <h1>香軒的手機小工具</h1>
-      <p>三個 App，都在 Google Play</p>
+      <p>四個 App，都在 Google Play</p>
     </div>
   </header>
+
+  <section class="app">
+    <div class="demo note" aria-hidden="true"><span><b>▶ 00:09</b>A good skill has a name.</span><span>好的技能有名稱。</span><span>看到哪，記到哪。</span></div>
+    <div class="info">
+      <img src="video-jot.png" alt="" width="60" height="60">
+      <div><h2>影片隨手記</h2><p>邊看 YouTube 邊做筆記，摘錄字幕、翻譯、截圖，點一下回到那一秒。</p></div>
+    </div>
+    <a class="get" data-c="tw28-vj-bio" aria-label="到 Google Play 下載影片隨手記"
+       href="https://play.google.com/store/apps/details?id=com.edenyang.videojot&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic_social%26utm_campaign%3Dtw28-vj-bio">到 Google Play 下載</a>
+  </section>
 
   <section class="app">
     <div class="demo led" aria-hidden="true"><span>安可！安可！ENCORE！安可！安可！ENCORE！</span></div>
@@ -92,9 +111,9 @@
     <div class="demo subs" aria-hidden="true"><b>Practice makes <i>perfect</i>.</b><span>熟能生巧。</span></div>
     <div class="info">
       <img src="bilingo.png" alt="" width="60" height="60">
-      <div><h2>Live Bilingo</h2><p>看 YouTube 學英文，中英同步字幕，不懂的字點一下就查。</p></div>
+      <div><h2>Bilingo Video</h2><p>看 YouTube 學英文，中英同步字幕，不懂的字點一下就查。</p></div>
     </div>
-    <a class="get" data-c="tw28-lb-bio" aria-label="到 Google Play 下載 Live Bilingo"
+    <a class="get" data-c="tw28-lb-bio" aria-label="到 Google Play 下載 Bilingo Video"
        href="https://play.google.com/store/apps/details?id=com.bilingo.radio&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dorganic_social%26utm_campaign%3Dtw28-lb-bio">到 Google Play 下載</a>
   </section>
 
